@@ -21,7 +21,7 @@ environment:
   # Github token to commit pushed packages to repository
   github_user_repo: palethorper/chocolatey-packages
   github_api_key:
-    secure: d6Ls+tC9Y3hX8MH6kGFpd45OMRiK99bGFd7goZj0rr6XfG//9FNd+IXcTcNoG4yq
+    secure: j5kfucmTsIiLOfOiqtMhV5jSkJc1WaafF2eElde/ghNxfPHjUoduwHt9YvTno8SH
  #https://ci.appveyor.com/tools/encrypt
 
 
