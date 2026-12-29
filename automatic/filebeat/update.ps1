@@ -21,6 +21,10 @@ function global:au_SearchReplace {
 }
 
 function global:au_GetLatest {
+    # Filebeat is now published from https://github.com/mikecole/chocolatey-packages, so skip it here.
+    # Remove this line to resume automatic updates.
+    return 'ignore'
+
     $download_page = Invoke-WebRequest -Uri $url -UseBasicParsing -DisableKeepAlive
 
     # The Windows links are not always rendered as anchors, so search the raw page (which embeds
