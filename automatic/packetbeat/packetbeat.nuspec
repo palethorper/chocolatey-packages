@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>packetbeat</id>
-    <version>7.15.1</version> 
+    <version>9.6.0</version> 
     <packageSourceUrl>https://github.com/palethorper/chocolatey-packages/tree/master/automatic/packetbeat</packageSourceUrl>
     <owners>palethorper</owners>
     <title>packetbeat</title>
@@ -13,7 +13,7 @@
     <!-- If there is a license Url available, it is is required for the community feed -->
     <licenseUrl>https://github.com/palethorper/chocolatey-packages/tree/master/automatic/packetbeat/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/packetbeat</projectSourceUrl>
+    <projectSourceUrl>https://github.com/elastic/beats/tree/9.6/packetbeat</projectSourceUrl>
     <docsUrl>https://www.elastic.co/docs/reference/beats/packetbeat</docsUrl>
     <tags>packetbeat beat elastic admin</tags>
     <dependencies>

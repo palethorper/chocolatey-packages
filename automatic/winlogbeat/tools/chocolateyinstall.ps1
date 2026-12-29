@@ -3,7 +3,7 @@
 $packageName= 'winlogbeat'
 
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64      = 'https://artifacts.elastic.co/downloads/beats/winlogbeat/winlogbeat-7.15.1-windows-x86_64.zip'
+$url64      = 'https://artifacts.elastic.co/downloads/beats/winlogbeat/winlogbeat-9.6.0-windows-x86_64.zip'
 
 $installationPath = $toolsDir
 
@@ -13,7 +13,7 @@ $packageArgs = @{
   packageName   = $packageName
   unzipLocation = $installationPath
   url64bit      = $url64
-  checksum64    = 'd12038a3f1b23c23cfc9f7f1dd80be6c7ec313321d684bb20c50964bc2dcb5150658af3e5fc1f956b3d9489933d45ec72ca748122797e8eda053a8a87b943c78'
+  checksum64    = '4be061ddc72232a6669106060f576748441d4da3b6c49ba0ab605e6d02b9af6be34b5e128af7c4fda2a8d45f79de2bd63634f6203e9f9dfcff207e7f444d4c9f'
   checksumType64= 'sha512'
   specificFolder = $folder
 }

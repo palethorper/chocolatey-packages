@@ -3,7 +3,7 @@
 $packageName= 'metricbeat'
 
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64      = 'https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-7.15.1-windows-x86_64.zip'
+$url64      = 'https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-9.6.0-windows-x86_64.zip'
 
 $installationPath = $toolsDir
 
@@ -13,7 +13,7 @@ $packageArgs = @{
   packageName   = $packageName
   unzipLocation = $installationPath
   url64bit      = $url64
-  checksum64    = 'f9ac22e1ef52feecc4534b8589aba0cbbe82e36a65aaa90484e4e785c7520ea19ae781b5554eef926b2a9200d3a23360c7b5127f3768fa063ba1e45e136e9417'
+  checksum64    = 'b503164ed4632a807caba84e2f689c8009537d52485b5356580ae3707f448feed1b59d9ffe20d83223724c54078272a8406eaed73e02dffec6afdb354e5e0af7'
   checksumType64= 'sha512'
   specificFolder = $folder
 }

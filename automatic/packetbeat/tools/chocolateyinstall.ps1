@@ -3,7 +3,7 @@
 $packageName= 'packetbeat'
 
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url64      = 'https://artifacts.elastic.co/downloads/beats/packetbeat/packetbeat-7.15.1-windows-x86_64.zip'
+$url64      = 'https://artifacts.elastic.co/downloads/beats/packetbeat/packetbeat-9.6.0-windows-x86_64.zip'
 
 $installationPath = $toolsDir
 
@@ -13,7 +13,7 @@ $packageArgs = @{
   packageName   = $packageName
   unzipLocation = $installationPath
   url64bit      = $url64
-  checksum64    = 'facb8d8e811897f25b70b2bf83e6c1e9f2f95888f57ff88a206087037165bf422969cdb862ca28cd25a268a594138283d63ecce0f1d73adb858bbe99b3e246bb'
+  checksum64    = '2215a738037ccd00298e321b4f505f1ac9a14f1329376a02f6432486c67092157e7bdea44f962cdb6044afb9411889f51dffe87e051f7558fc2235582348856f'
   checksumType64= 'sha512'
   specificFolder = $folder
 }
