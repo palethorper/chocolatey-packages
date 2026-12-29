@@ -14,7 +14,7 @@
     <licenseUrl>https://cdn.rawgit.com/palethorper/chocolatey-packages/53430a5c/automatic/metricbeat/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/metricbeat</projectSourceUrl>
-    <docsUrl>https://www.elastic.co/guide/en/beats/metricbeat/7.15/index.html</docsUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/metricbeat</docsUrl>
     <tags>metricbeat beat elastic admin</tags>
     <summary>Metricbeat helps you monitor your servers and the services they host by collecting metrics from the operating system and services.</summary>
     <description><![CDATA[Contains the chocolatey package for metricbeat

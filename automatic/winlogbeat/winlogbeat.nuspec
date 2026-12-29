@@ -14,7 +14,7 @@
     <licenseUrl>https://cdn.rawgit.com/palethorper/chocolatey-packages/624898d9/automatic/winlogbeat/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/winlogbeat</projectSourceUrl>
-    <docsUrl>https://www.elastic.co/guide/en/beats/winlogbeat/7.15/index.html</docsUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/winlogbeat</docsUrl>
     <tags>winlogbeat beat elastic admin</tags>
     <summary>Winlogbeat is a lightweight, open source shipper for real-time network packet analyzer</summary>
     <description><![CDATA[Contains the chocolatey package for winlogbeat

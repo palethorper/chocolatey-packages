@@ -8,10 +8,7 @@ function global:au_SearchReplace {
         'tools\chocolateyInstall.ps1' = @{
             "(^\s*[$]packageName\s*=\s*)(['""].*['""])"      = "`$1'$($packageName)'"
             "(^\s*[$]url64\s*=\s*)(['""].*['""])"      = "`$1'$($Latest.URL64)'"
-            "(^\s*[$]url\s*=\s*)(['""].*['""])"      = "`$1'$($Latest.URL32)'"
-            "(^\s*[$]*checksum\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32)'"
             "(^\s*[$]*checksum64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64)'"
-            "(^\s*[$]*checksumType\s*=\s*)('.*')" = "`$1'$($Latest.Checksum32Type)'"
             "(^\s*[$]*checksumType64\s*=\s*)('.*')" = "`$1'$($Latest.Checksum64Type)'"
         };
         'tools\chocolateyUnInstall.ps1' = @{
@@ -19,7 +16,6 @@ function global:au_SearchReplace {
         };
         "$($packageName).nuspec" = @{
             "(<projectSourceUrl.*?)(\d+\.\d+)(.*?projectSourceUrl>)"    = "`${1}$([regex]::match($Latest.Version, "\d+\.\d+").Value)`${3}"
-            "(<docsUrl.*?)(\d+\.\d+)(.*?docsUrl>)"    = "`${1}$([regex]::match($Latest.Version, "\d+\.\d+").Value)`${3}"
         };
      }
 }
@@ -27,31 +23,19 @@ function global:au_SearchReplace {
 function global:au_GetLatest {
     $download_page = Invoke-WebRequest -Uri $url -UseBasicParsing -DisableKeepAlive
 
-    $links = $download_page.Links | ? { $_.href -imatch "zip" -and $_.href -notmatch "alpha|beta|-rc\d-" }
+    # The Windows links are not always rendered as anchors, so search the raw page (which embeds
+    # the release list as JSON) and take the highest stable version. Elastic only ships 64-bit since 8.0.
+    $reUrl = "https://artifacts\.elastic\.co/downloads/beats/$packageName/$packageName-(\d+\.\d+\.\d+)-windows-x86_64\.zip"
+    $version = [regex]::Matches($download_page.Content, $reUrl) | % { [version]$_.Groups[1].Value } | sort -Descending | select -First 1
+    if (!$version) { throw "No Windows x86_64 zip found for $packageName on $url" }
 
-    $url32 = ($links | ? { $_.href -imatch "x86.zip$" }).href
-    $url64 = ($links | ? { $_.href -imatch "x86_64.zip$" }).href
+    $url64 = "https://artifacts.elastic.co/downloads/beats/$packageName/$packageName-$version-windows-x86_64.zip"
 
-    $reVersion  = ">($packagename)*\s*(?<ver>\d+.\d+.\d+)\s*<"
-    $download_page.Content -imatch $reVersion
-    $version = $Matches["ver"]
+    $response = Invoke-WebRequest -Uri "$url64.sha512" -UseBasicParsing -DisableKeepAlive
+    $content = if ($response.Content -is [byte[]]) { [System.Text.Encoding]::ASCII.GetString($response.Content) } else { $response.Content }
+    if ($content -notmatch '^([0-9a-f]{128})\s') { throw "Unexpected checksum content at $url64.sha512" }
 
-    $x = ($links | ? { $_.href -imatch "x86.zip.sha" -and $_.href -match "zip\.(\w+)$" }).href | select -first 1
-    $checksum32Type = $Matches[1]
-    $checkSum32 = (Invoke-WebRequest ($x) -UseBasicParsing -DisableKeepAlive)
-    $checkSum32 = [System.Text.Encoding]::Default.GetString($checkSum32.Content)
-    ($checkSum32 | Out-String) -imatch "^\S+"
-    $checkSum32 = $Matches[0]
-
-    $x = ($links | ? { $_.href -imatch "x86_64.zip.sha" -and $_.href -match "zip\.(\w+)$" }).href | select -first 1
-    $checksum64Type = $Matches[1]
-    $checkSum64 = (Invoke-WebRequest ($x) -UseBasicParsing -DisableKeepAlive)
-    $checkSum64 = [System.Text.Encoding]::Default.GetString($checkSum64.Content)
-    $checkSum64 = ($checkSum64 | Out-String) -imatch "^\S+"
-    $checkSum64 = $Matches[0]
-
-    $Latest = @{ URL32 = $url32; URL64 = $url64; Version = $version; Checksum32 = $checkSum32; Checksum32Type = $checksum32Type; Checksum64 = $checkSum64; Checksum64Type = $checksum64Type; }
-    return $Latest
+    return @{ URL64 = $url64; Version = "$version"; Checksum64 = $Matches[1]; Checksum64Type = 'sha512' }
 }
 
 update -ChecksumFor none
