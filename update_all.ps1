@@ -75,5 +75,7 @@ if ($ForcedPackages) { Write-Host "FORCED PACKAGES: $ForcedPackages" }
 $global:au_Root = $Root                                    #Path to the AU packages
 $global:info = updateall -Name $Name -Options $Options
 
-#Uncomment to fail the build on AppVeyor on any package error
-#if ($global:info.error_count.total) { throw 'Errors during update' }
+#Fail the build on AppVeyor on any package error
+#(updateall returns the list of packages, not the info object with error_count)
+$failed = $global:info | ? { $_.Error }
+if ($failed) { throw "Errors during update: $($failed.Name -join ', ')" }

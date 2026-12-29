@@ -14,7 +14,7 @@
     <licenseUrl>https://github.com/palethorper/chocolatey-packages/tree/master/automatic/packetbeat/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/packetbeat</projectSourceUrl>
-    <docsUrl>https://www.elastic.co/guide/en/beats/packetbeat/7.15/index.html</docsUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/packetbeat</docsUrl>
     <tags>packetbeat beat elastic admin</tags>
     <dependencies>
       <dependency id="winpcap" version="4.1.3.20161116" />

@@ -13,7 +13,7 @@
     <licenseUrl>https://github.com/elastic/beats/blob/6.5/licenses/ELASTIC-LICENSE.txt</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/auditbeat</projectSourceUrl>
-    <docsUrl>https://www.elastic.co/guide/en/beats/auditbeat/7.15/index.html</docsUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/auditbeat</docsUrl>
     <tags>auditbeat beat elastic admin</tags>
     <summary>auditbeat is a lightweight, open source shipper for log file data.</summary>
     <description><![CDATA[Contains the chocolatey package for auditbeat

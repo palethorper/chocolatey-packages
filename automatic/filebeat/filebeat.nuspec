@@ -14,7 +14,7 @@
     <licenseUrl>https://cdn.rawgit.com/palethorper/chocolatey-packages/f264aca5/automatic/filebeat/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/elastic/beats/tree/7.15/filebeat</projectSourceUrl>
-    <docsUrl>https://www.elastic.co/guide/en/beats/filebeat/7.15/index.html</docsUrl>
+    <docsUrl>https://www.elastic.co/docs/reference/beats/filebeat</docsUrl>
     <tags>filebeat beat elastic admin</tags>
     <summary>Filebeat is a lightweight, open source shipper for log file data.</summary>
     <description><![CDATA[Contains the chocolatey package for filebeat
